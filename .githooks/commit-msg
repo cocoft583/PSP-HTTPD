@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Valida que el mensaje de commit siga Conventional Commits (docs/CONVENCIONES.md §1).
+# Git llama a este script con la ruta del archivo que contiene el mensaje ($1).
+# Si el script termina con código distinto de 0, git cancela el commit.
+
+export LC_ALL=en_US.UTF-8   # para que ${#linea} cuente caracteres, no bytes (tildes)
+
+TIPOS="feat|fix|perf|refactor|docs|build|test|style|chore|revert"
+AMBITOS="psp|proto|www|build|docs|repo"
+MAX=72
+
+# Primera línea que no sea comentario (git añade líneas con # al editar)
+linea=$(grep -v '^#' "$1" | head -n 1)
+
+# Mensajes que genera git automáticamente: se aceptan tal cual
+if [[ "$linea" =~ ^(Merge|Revert\ |fixup!|squash!) ]]; then
+  exit 0
+fi
+
+patron="^($TIPOS)(\(($AMBITOS)\))?!?: .+"
+
+if [[ ! "$linea" =~ $patron ]]; then
+  echo "✗ Commit rechazado: el mensaje no sigue Conventional Commits." >&2
+  echo "" >&2
+  echo "  Recibido:  $linea" >&2
+  echo "  Formato:   tipo(ámbito): descripción" >&2
+  echo "  Tipos:     ${TIPOS//|/, }" >&2
+  echo "  Ámbitos:   ${AMBITOS//|/, } (opcional)" >&2
+  echo "  Ejemplo:   feat(proto): responder \"hola\" a cualquier conexión" >&2
+  echo "" >&2
+  echo "  Más detalles en docs/CONVENCIONES.md" >&2
+  exit 1
+fi
+
+if (( ${#linea} > MAX )); then
+  echo "✗ Commit rechazado: la primera línea tiene ${#linea} caracteres (máximo $MAX)." >&2
+  echo "  Pasa el detalle al cuerpo del mensaje, separado por una línea en blanco." >&2
+  exit 1
+fi
+
+exit 0
