@@ -1,0 +1,9 @@
+services:
+  psp:
+    image: ghcr.io/pspdev/pspdev:latest
+    volumes:
+      - .:/src
+    working_dir: /src
+    stdin_open: true
+    tty: true
+    command: bash
