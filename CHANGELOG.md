@@ -12,3 +12,6 @@ Ver `docs/CONVENCIONES.md`.
 - Contexto del proyecto para Claude (`CLAUDE.md`) y `compose.yaml` para compilar con la imagen pspdev.
 - Convenciones de commits, ramas, versionado, tags y changelog (`docs/CONVENCIONES.md`).
 - Hook `commit-msg` que valida el formato Conventional Commits.
+- Hola mundo en la pantalla de la PSP y salida con HOME (`src/main.c`).
+- Compilación con PSPSDK en Docker; las salidas van a `build/` (`Makefile`).
+- Soporte de clangd en nvim y VSCode con las cabeceras del SDK (`make sdk-headers`).
