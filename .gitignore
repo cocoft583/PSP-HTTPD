@@ -53,3 +53,9 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# --- PSP: salidas de compilación (todo va a build/, ver Makefile) ---
+build/
+
+# --- Cabeceras del SDK copiadas para el editor (make sdk-headers) ---
+.pspsdk/
