@@ -18,6 +18,9 @@ desde un navegador por WiFi, sin cliente FTP.
 
 ## Estructura
 - src/ código PSP · proto/ prototipo POSIX para el Mac · www/ HTML/JS servido · docs/ mínima
+- build/ salidas de compilación (ignorada). El EBOOT queda en `build/PSP/GAME/PSPHTTPD/EBOOT.PBP`:
+  se copia `build/PSP` a la raíz de la Memory Stick.
+- .pspsdk/ cabeceras del SDK para clangd (ignorada; `make sdk-headers`).
 
 ## Plan (MVP)
 1. Toolchain + hello world (PPSSPP y PSP real)
@@ -32,8 +35,21 @@ Desarrollar primero la lógica en proto/ con sockets POSIX y luego portar a PSPS
 - Soy estudiante aprendiendo C desde cero; explica cada trozo antes de seguir.
 - Código en bloques pequeños (50-80 líneas).
 - El parser de la petición HTTP lo escribo yo; tú guías y revisas.
+- Los archivos de código (.c/.h) los escribo yo: tú me pasas el código por el chat,
+  explicado, y no lo escribes en el repo. Los archivos de build/config (Makefile,
+  compose.yaml, .gitignore, hooks) y la documentación sí puedes crearlos tú.
 - Ante un fallo, pregúntame primero mi hipótesis.
 - Commit tras cada hito que funcione.
+- Los tags y las versiones los hago yo: tú me guías (qué número toca y por qué).
+- Cuando me corrijas algo de proceso, cita la regla de `docs/CONVENCIONES.md`.
+
+## Convenciones (resumen; detalle en `docs/CONVENCIONES.md`)
+- Commits: Conventional Commits en español, `tipo(ámbito): descripción`.
+  Ámbitos: psp, proto, www, build, docs, repo. Validado por `.githooks/commit-msg`
+  (activar con `git config core.hooksPath .githooks`).
+- Ramas: git-flow. `feature/*` desde develop; nunca commit directo en main; merges `--no-ff`.
+- Versionado: SemVer estándar (fase 0.x hasta el MVP = 1.0.0). Tags anotados `vX.Y.Z` solo en main.
+- CHANGELOG.md (Keep a Changelog): actualizar `[Sin publicar]` en la misma rama del cambio.
 
 ## Notas (Obsidian)
 - Vault: Personal. Carpeta: `Proyectos/PSP-HTTPD`.
