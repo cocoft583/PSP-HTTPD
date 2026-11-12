@@ -19,7 +19,9 @@ static int callback_thread(SceSize args, void *argp) {
   (void)args;
   (void)argp;
   int cbid = sceKernelCreateCallback("exit_cb", exit_callback, NULL);
-
+  if (cbid < 0) {
+    return cbid;
+  }
   sceKernelRegisterExitCallback(cbid);
   sceKernelSleepThreadCB();
   return 0;
