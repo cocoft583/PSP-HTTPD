@@ -8,7 +8,10 @@ Ver `docs/CONVENCIONES.md`.
 
 ## [Sin publicar]
 
+##  [0.1.0] - 2026-11-12
+
 ### Añadido
+
 - Contexto del proyecto para Claude (`CLAUDE.md`) y `compose.yaml` para compilar con la imagen pspdev.
 - Convenciones de commits, ramas, versionado, tags y changelog (`docs/CONVENCIONES.md`).
 - Hook `commit-msg` que valida el formato Conventional Commits.
