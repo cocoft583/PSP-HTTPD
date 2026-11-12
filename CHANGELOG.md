@@ -15,3 +15,4 @@ Ver `docs/CONVENCIONES.md`.
 - Hola mundo en la pantalla de la PSP y salida con HOME (`src/main.c`).
 - Compilación con PSPSDK en Docker; las salidas van a `build/` (`Makefile`).
 - Soporte de clangd en nvim y VSCode con las cabeceras del SDK (`make sdk-headers`).
+- Prototipo de servidor HTTP para el Mac que responde «hola» en el puerto 8080 (`proto/`).
